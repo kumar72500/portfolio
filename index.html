@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">V</div>
+        <div>
+          <h1>Vishal yadav</h1>
+          <p>Student Management System</p>
+        </div>
+      </div>
+      <span class="admin-badge">Admin Panel</span>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">DASHBOARD</p>
+          <h2>Student Records</h2>
+          <p class="subtitle">
+            Manage your student information in one place.
+          </p>
+        </div>
+        <button id="exportBtn" class="btn btn-outline" type="button">
+          ↓ Export CSV
+        </button>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card">
+          <span class="stat-label">Total Students</span>
+          <strong id="totalStudents">0</strong>
+          <span class="stat-note">All registered students</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Active Students</span>
+          <strong id="activeStudents">0</strong>
+          <span class="stat-note">Currently active</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Courses</span>
+          <strong id="totalCourses">0</strong>
+          <span class="stat-note">Unique courses</span>
+        </article>
+      </section>
+
+      <section class="panel" id="formPanel">
+        <div class="panel-heading">
+          <div>
+            <h3 id="formTitle">Add New Student</h3>
+            <p>Enter the student's details below.</p>
+          </div>
+          <span class="step-label" id="formMode">NEW RECORD</span>
+        </div>
+
+        <form id="studentForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full Name *</label>
+              <input id="name" name="name" type="text" placeholder="e.g. Rahul Sharma" required maxlength="80">
+            </div>
+
+            <div class="field">
+              <label for="roll">Roll Number *</label>
+              <input id="roll" name="roll" type="text" placeholder="e.g. CS101" required maxlength="30">
+            </div>
+
+            <div class="field">
+              <label for="course">Course *</label>
+              <select id="course" name="course" required>
+                <option value="">Select course</option>
+                <option value="BCA">BCA</option>
+                <option value="BBA">BBA</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="B.Sc">B.Sc</option>
+                <option value="B.Com">B.Com</option>
+                <option value="MCA">MCA</option>
+                <option value="MBA">MBA</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address *</label>
+              <input id="email" name="email" type="email" placeholder="student@example.com" required maxlength="120">
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number *</label>
+              <input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}"
+                maxlength="10" inputmode="numeric" required>
+            </div>
+
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender">
+                <option value="Not specified">Prefer not to say</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="status">Student Status</label>
+              <select id="status" name="status">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="cancelEdit" class="btn btn-outline hidden">
+              Cancel Edit
+            </button>
+            <button type="submit" id="submitBtn" class="btn btn-primary">
+              + Add Student
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading records-heading">
+          <div>
+            <h3>All Students</h3>
+            <p>View, search and manage student records.</p>
+          </div>
+          <span id="recordCount" class="record-count">0 records</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search name, roll, course or email..."
+              aria-label="Search students">
+          </div>
+
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="All">All statuses</option>
+            <option value="Active">Active only</option>
+            <option value="Inactive">Inactive only</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>STUDENT</th>
+                <th>ROLL NO.</th>
+                <th>COURSE</th>
+                <th>CONTACT</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">▤</div>
+            <h3>No students found</h3>
+            <p>Add a student or change your search filters.</p>
+          </div>
+        </div>
+      </section>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer>
+      StudentHub · Mini Project built with HTML, CSS & JavaScript
+    </footer>
+  </div>
+</body>
+
+</html>
